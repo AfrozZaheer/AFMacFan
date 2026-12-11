@@ -8,9 +8,12 @@ rm -rf build && mkdir -p build "$APP/Contents/MacOS" "$APP/Contents/Resources"
 [ -f Resources/AppIcon.icns ] || swift Tools/make-icon.swift Resources/AppIcon.icns
 cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 
-clang -O2 -Wall -c Shared/smc.c -o build/smc.o
-clang -O2 -Wall Shared/smcfan.c build/smc.o -framework IOKit -o "$APP/Contents/Resources/smcfan"
-swiftc -O -swift-version 5 -parse-as-library -import-objc-header Shared/smc.h \
+# Runs on macOS 15+ on Apple Silicon, whatever macOS this is built on.
+MIN_MACOS=15.0
+TARGET=arm64-apple-macos$MIN_MACOS
+clang -O2 -Wall -target $TARGET -c Shared/smc.c -o build/smc.o
+clang -O2 -Wall -target $TARGET Shared/smcfan.c build/smc.o -framework IOKit -o "$APP/Contents/Resources/smcfan"
+swiftc -O -swift-version 5 -target $TARGET -parse-as-library -import-objc-header Shared/smc.h \
   Sources/*.swift build/smc.o -framework IOKit -o "$APP/Contents/MacOS/AFMacFan"
 
 cat > "$APP/Contents/Info.plist" <<PLIST
@@ -24,7 +27,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleShortVersionString</key><string>1.0</string>
   <key>CFBundleVersion</key><string>1</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
-  <key>LSMinimumSystemVersion</key><string>15.0</string>
+  <key>LSMinimumSystemVersion</key><string>$MIN_MACOS</string>
   <key>NSHighResolutionCapable</key><true/>
 </dict></plist>
 PLIST

@@ -18,6 +18,10 @@ no background daemons, no network access.
     ./build.sh
     open build/AFMacFan.app      # or drag build/AFMacFan.app into /Applications
 
+To make a shareable disk image, run `./make-dmg.sh`. It creates `dist/AFMacFan-<version>.dmg` with
+the app, an Applications shortcut and a short "How to Open" note. The app isn't notarized, so the
+first launch needs **System Settings > Privacy & Security > Open Anyway**.
+
 ## Layout
 
 The window has a fixed size with three tabs. Nothing scrolls.

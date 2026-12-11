@@ -164,7 +164,7 @@ final class Monitor: ObservableObject {
     func installHelper() {
         guard let src = bundledHelper else { lastError = "Bundled helper not found."; return }
         let dst = Self.helperPath
-        let shell = "mkdir -p /usr/local/libexec && cp '\(src)' '\(dst)' && chown root:wheel '\(dst)' && chmod 4755 '\(dst)'"
+        let shell = "mkdir -p /usr/local/libexec && cp '\(src)' '\(dst)' && xattr -c '\(dst)' && chown root:wheel '\(dst)' && chmod 4755 '\(dst)'"
         let escaped = shell.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"")
         var error: NSDictionary?
         NSAppleScript(source: "do shell script \"\(escaped)\" with administrator privileges")?
