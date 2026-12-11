@@ -7,12 +7,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 }
 
 @main
-struct MacFanApp: App {
+struct AFMacFanApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var delegate
     @StateObject private var monitor = Monitor.shared
 
     var body: some Scene {
-        Window("MacFan", id: "main") {
+        Window("AFMacFan", id: "main") {
             ContentView()
                 .environmentObject(monitor)
         }

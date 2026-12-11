@@ -1,4 +1,4 @@
-// Renders MacFan's app icon and writes AppIcon.icns.  Usage: swift make-icon.swift <out.icns>
+// Renders AFMacFan's app icon and writes AppIcon.icns.  Usage: swift make-icon.swift <out.icns>
 import AppKit
 
 func render(size px: Int) -> NSBitmapImageRep {
@@ -70,7 +70,7 @@ func render(size px: Int) -> NSBitmapImageRep {
 }
 
 let out = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "AppIcon.icns"
-let iconset = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("MacFan-\(getpid()).iconset")
+let iconset = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("AFMacFan-\(getpid()).iconset")
 try? FileManager.default.removeItem(at: iconset)
 try! FileManager.default.createDirectory(at: iconset, withIntermediateDirectories: true)
 for base in [16, 32, 128, 256, 512] {

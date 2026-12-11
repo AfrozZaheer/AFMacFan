@@ -1,6 +1,6 @@
-<p align="center"><img src="Resources/AppIcon.png" width="160" alt="MacFan icon"></p>
+<p align="center"><img src="Resources/AppIcon.png" width="160" alt="AFMacFan icon"></p>
 
-# MacFan
+# AFMacFan
 
 A small, free macOS app that shows every temperature sensor in your Mac, controls the fans, and
 shows which apps are heating it up. It talks directly to the AppleSMC. No kernel extensions,
@@ -16,7 +16,7 @@ no background daemons, no network access.
 ## Build & run
 
     ./build.sh
-    open build/MacFan.app      # or drag build/MacFan.app into /Applications
+    open build/AFMacFan.app      # or drag build/AFMacFan.app into /Applications
 
 ## Layout
 
@@ -31,7 +31,7 @@ The icon is drawn by `Tools/make-icon.swift`. Delete `Resources/AppIcon.icns` an
 
 Reading temperatures needs no special rights. Changing fan speed needs root. The first time,
 click **Install Helper**. macOS asks for your password and installs a tiny setuid-root tool at
-`/usr/local/libexec/macfan-smcfan`. That tool can only run three commands:
+`/usr/local/libexec/afmacfan-smcfan`. That tool can only run three commands:
 `set <fan> <rpm>`, `auto <fan>` and `auto-all`. It always clamps the speed to the fan's own min/max.
 
 Modes:
@@ -47,7 +47,7 @@ If a rebuild changes the helper's code, the app asks you to install it again.
 
 Uninstall the helper:
 
-    sudo rm /usr/local/libexec/macfan-smcfan
+    sudo rm /usr/local/libexec/afmacfan-smcfan
 
 ## Hot Apps
 
@@ -78,7 +78,7 @@ are listed under "Other".
 - The app always starts in **Auto**. It hands the fans back to macOS when you quit, and again on the
   next launch if it ever crashed while they were forced.
 - The fan helper only accepts speeds within each fan's own minimum and maximum. It can't stop a fan.
-- MacFan never offers to stop macOS processes, processes owned by other users, or the iOS Simulator.
+- AFMacFan never offers to stop macOS processes, processes owned by other users, or the iOS Simulator.
 - Use at your own risk: see the [license](LICENSE).
 
 ## License

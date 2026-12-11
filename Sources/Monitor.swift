@@ -10,7 +10,7 @@ final class Monitor: ObservableObject {
         var id: String { rawValue }
     }
 
-    static let helperPath = "/usr/local/libexec/macfan-smcfan"
+    static let helperPath = "/usr/local/libexec/afmacfan-smcfan"
 
     @Published private(set) var groups: [SensorGroup] = []
     @Published private(set) var fans: [Fan] = []

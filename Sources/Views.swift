@@ -624,7 +624,7 @@ struct MenuBarView: View {
             .disabled(!m.helperInstalled)
             Divider()
             HStack {
-                Button("Open MacFan") {
+                Button("Open AFMacFan") {
                     openWindow(id: "main")
                     NSApp.activate(ignoringOtherApps: true)
                 }
