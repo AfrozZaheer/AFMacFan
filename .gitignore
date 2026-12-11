@@ -1,0 +1,10 @@
+# Build output
+build/
+*.o
+
+# Editor / OS / tooling
+.DS_Store
+.claude/
+.vscode/
+.idea/
+xcuserdata/
